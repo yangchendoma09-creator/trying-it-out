@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>✨ Daily Spark · simple website</title>
+  <!-- CSS: clean, modern, responsive -->
+  <style>
+    /* reset & base */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: system-ui, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(145deg, #f9f7fe 0%, #eae4f9 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+
+    /* card – main container */
+    .card {
+      max-width: 750px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-radius: 3.5rem;
+      padding: 3rem 2.5rem;
+      box-shadow: 0 30px 50px -15px rgba(0, 0, 0, 0.2), 
+                  0 0 0 1px rgba(255, 255, 255, 0.7) inset;
+      transition: transform 0.25s ease;
+      text-align: center;
+    }
+
+    .card:hover {
+      transform: scale(1.01);
+    }
+
+    /* headline */
+    h1 {
+      font-size: 2.6rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: #1e1b2e;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.65rem;
+      margin-bottom: 0.5rem;
+    }
+
+    h1 span {
+      font-size: 2.8rem;
+    }
+
+    .subhead {
+      font-size: 1.1rem;
+      color: #5a4e6b;
+      margin-bottom: 2.5rem;
+      font-weight: 400;
+      border-bottom: 1px dashed #cbbde0;
+      padding-bottom: 0.9rem;
+      display: inline-block;
+    }
+
+    /* quote box – the dynamic part */
+    .quote-container {
+      background: #ffffffd9;
+      border-radius: 2rem;
+      padding: 2.2rem 1.8rem;
+      margin-bottom: 2.2rem;
+      box-shadow: 0 8px 18px -6px rgba(90, 70, 120, 0.15);
+      border: 1px solid #f0e9ff;
+      transition: background 0.3s ease;
+    }
+
+    .quote-text {
+      font-size: 1.8rem;
+      line-height: 1.5;
+      font-weight: 500;
+      color: #241f31;
+      quotes: "“" "”" "‘" "’";
+      word-break: break-word;
+    }
+
+    .quote-text::before {
+      content: "“";
+      font-size: 2.5rem;
+      color: #b29bdb;
+      margin-right: 0.1rem;
+      vertical-align: -0.4rem;
+      font-weight: 700;
+    }
+
+    .quote-text::after {
+      content: "”";
+      font-size: 2.5rem;
+      color: #b29bdb;
+      margin-left: 0.1rem;
+      vertical-align: -0.4rem;
+      font-weight: 700;
+    }
+
+    .quote-author {
+      margin-top: 1rem;
+      font-size: 1.2rem;
+      font-weight: 400;
+      font-style: italic;
+      color: #6f5f87;
+      letter-spacing: 0.3px;
+    }
+
+    /* button row */
+    .button-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 1.2rem;
+      margin-top: 0.4rem;
+    }
+
+    .btn {
+      border: none;
+      background: #ffffff;
+      padding: 0.9rem 2.2rem;
+      border-radius: 3rem;
+      font-size: 1.1rem;
+      font-weight: 500;
+      color: #342a45;
+      cursor: pointer;
+      box-shadow: 0 5px 10px rgba(0, 0, 0, 0.05), 0 1px 3px rgba(0, 0, 0, 0.1);
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      border: 1px solid #e2d6f5;
+      flex: 0 1 auto;
+    }
+
+    .btn-primary {
+      background: #1e1b2e;
+      color: #f3efff;
+      border: 1px solid #3e3552;
+      box-shadow: 0 10px 18px -8px #2e2442;
+    }
+
+    .btn-primary:hover {
+      background: #2b253b;
+      transform: translateY(-3px);
+      box-shadow: 0 18px 25px -10px #1e1b2e;
+    }
+
+    .btn-secondary:hover {
+      background: #f5f0ff;
+      transform: translateY(-2px);
+      border-color: #cdb8f0;
+      box-shadow: 0 10px 18px -8px #cfc2e6;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+    }
+
+    /* tiny footer / hint */
+    .footer-note {
+      margin-top: 2.8rem;
+      font-size: 0.9rem;
+      color: #9286a3;
+      display: flex;
+      justify-content: center;
+      gap: 1.2rem;
+      align-items: center;
+      border-top: 1px solid #e4d9f5;
+      padding-top: 1.5rem;
+    }
+
+    .footer-note code {
+      background: #e5dbf5;
+      padding: 0.2rem 0.7rem;
+      border-radius: 30px;
+      font-size: 0.85rem;
+      color: #342a45;
+    }
+
+    /* responsive touches */
+    @media (max-width: 520px) {
+      .card {
+        padding: 2rem 1.5rem;
+        border-radius: 2.5rem;
+      }
+      h1 {
+        font-size: 2rem;
+      }
+      .quote-text {
+        font-size: 1.4rem;
+      }
+      .quote-text::before,
+      .quote-text::after {
+        font-size: 1.9rem;
+        vertical-align: -0.2rem;
+      }
+      .btn {
+        padding: 0.7rem 1.5rem;
+        font-size: 1rem;
+      }
+      .button-group {
+        gap: 0.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>
+      <span>✨</span> Daily Spark
+    </h1>
+    <div class="subhead">a little inspiration, instantly</div>
+
+    <!-- dynamic quote area -->
+    <div class="quote-container">
+      <div class="quote-text" id="quoteDisplay">The best way to predict the future is to invent it.</div>
+      <div class="quote-author" id="authorDisplay">— Alan Kay</div>
+    </div>
+
+    <!-- interactive buttons -->
+    <div class="button-group">
+      <button class="btn btn-primary" id="newQuoteBtn">
+        <span>🔄</span> New quote
+      </button>
+      <button class="btn btn-secondary" id="copyBtn">
+        <span>📋</span> Copy
+      </button>
+    </div>
+
+    <!-- tiny footer with hint -->
+    <div class="footer-note">
+      <span>✨ click the button</span>
+      <code>HTML · CSS · JS</code>
+    </div>
+  </div>
+
+  <!-- JavaScript: logic & interactivity -->
+  <script>
+    (function() {
+      // ---------- quote database ----------
+      const quotes = [
+        { text: "The best way to predict the future is to invent it.", author: "Alan Kay" },
+        { text: "Simplicity is the ultimate sophistication.", author: "Leonardo da Vinci" },
+        { text: "Stay hungry, stay foolish.", author: "Steve Jobs" },
+        { text: "The only way to do great work is to love what you do.", author: "Steve Jobs" },
+        { text: "In the middle of difficulty lies opportunity.", author: "Albert Einstein" },
+        { text: "The journey of a thousand miles begins with one step.", author: "Lao Tzu" },
+        { text: "That which does not kill us makes us stronger.", author: "Friedrich Nietzsche" },
+        { text: "The best time to plant a tree was 20 years ago. The second best time is now.", author: "Chinese Proverb" },
+        { text: "Do not wait for the perfect moment, take the moment and make it perfect.", author: "Zoey Sayward" },
+        { text: "Everything you can imagine is real.", author: "Pablo Picasso" },
+        { text: "The only limit to our realization of tomorrow is our doubts of today.", author: "Franklin D. Roosevelt" },
+        { text: "It always seems impossible until it’s done.", author: "Nelson Mandela" },
+        { text: "Magic is believing in yourself. If you can do that, you can make anything happen.", author: "Johann Wolfgang von Goethe" },
+        { text: "Creativity is intelligence having fun.", author: "Albert Einstein" },
+        { text: "The purpose of our lives is to be happy.", author: "Dalai Lama" }
+      ];
+
+      // ---------- DOM elements ----------
+      const quoteDisplay = document.getElementById('quoteDisplay');
+      const authorDisplay = document.getElementById('authorDisplay');
+      const newQuoteBtn = document.getElementById('newQuoteBtn');
+      const copyBtn = document.getElementById('copyBtn');
+
+      // ---------- state ----------
+      let currentQuoteIndex = 0;      // start with first quote (matches initial HTML)
+      let lastQuoteIndex = -1;        // used to avoid immediate repetition
+
+      // helper: get random index different from last one (if possible)
+      function getRandomQuoteIndex() {
+        if (quotes.length <= 1) return 0;  // fallback
+
+        let newIndex;
+        do {
+          newIndex = Math.floor(Math.random() * quotes.length);
+        } while (newIndex === lastQuoteIndex && quotes.length > 1);
+
+        return newIndex;
+      }
+
+      // update the UI with a quote object
+      function updateQuoteUI(index) {
+        const quote = quotes[index];
+        quoteDisplay.textContent = quote.text;
+        authorDisplay.textContent = `— ${quote.author}`;
+        // store as last used index for non-repeating logic
+        lastQuoteIndex = index;
+        currentQuoteIndex = index;
+      }
+
+      // ---------- event handlers ----------
+      function handleNewQuote() {
+        // pick a random quote, ensuring it's different from the last one (when possible)
+        const newIndex = getRandomQuoteIndex();
+        updateQuoteUI(newIndex);
+      }
+
+      async function handleCopyQuote() {
+        // combine text + author with a dash
+        const quoteText = quoteDisplay.textContent;
+        const authorText = authorDisplay.textContent.replace('— ', '').trim(); // remove leading dash if present
+        const fullText = `"${quoteText}" — ${authorText}`;
+
+        try {
+          await navigator.clipboard.writeText(fullText);
+          // give user feedback (temporary button change)
+          const originalHTML = copyBtn.innerHTML;
+          copyBtn.innerHTML = '<span>✅</span> Copied!';
+          copyBtn.disabled = true;   // optional: prevent double click while feedback shows
+
+          setTimeout(() => {
+            copyBtn.innerHTML = originalHTML;
+            copyBtn.disabled = false;
+          }, 1500);
+        } catch (err) {
+          // fallback if clipboard API fails
+          alert('Press Ctrl+C to copy (clipboard unavailable)');
+          console.warn('Clipboard error:', err);
+        }
+      }
+
+      // ---------- initialise ----------
+      // Set the initial quote to the first one (index 0) to be in sync with HTML.
+      // But we want "lastQuoteIndex" to reflect the actual initial quote, so if user clicks
+      // new quote the next one won't be the same as the initial one.
+      (function init() {
+        // Find the quote that matches the initial HTML content? 
+        // Since we hardcoded the first quote in HTML, we set lastQuoteIndex = 0.
+        // But to be more flexible, let's set it based on quotes array.
+        // Actually the HTML shows quotes[0] (Alan Kay), so index 0 is correct.
+        lastQuoteIndex = 0;
+        currentQuoteIndex = 0;
+
+        // But what if someone changes the HTML? We'll just start with index 0 anyway.
+        // Update UI using quotes[0] to be consistent (it matches the hardcoded text)
+        // However the hardcoded text is exactly quotes[0], so no need to overwrite.
+        // But we want the author display to have "— Alan Kay" (already there).
+        // The initial HTML is identical, so we are fine.
+        // For safety, let's make sure our quotes[0] is exactly what's in HTML.
+        // (yes, it is.)
+
+        // Edge: if someone changes quotes[0] later, the UI would be out of sync.
+        // We'll just run updateQuoteUI(0) to guarantee consistency.
+        updateQuoteUI(0);
+      })();
+
+      // ---------- attach listeners ----------
+      newQuoteBtn.addEventListener('click', handleNewQuote);
+      copyBtn.addEventListener('click', handleCopyQuote);
+
+      // (optional) press 'n' key for new quote – small extra
+      document.addEventListener('keydown', (e) => {
+        if (e.key.toLowerCase() === 'n' && !e.ctrlKey && !e.metaKey && !e.altKey) {
+          // Don't interfere if user is typing in an input (not in this site, but safe)
+          if (document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
+            e.preventDefault();
+            handleNewQuote();
+          }
+        }
+      });
+
+    })();
+  </script>
+</body>
+</html>
